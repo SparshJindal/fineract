@@ -26,6 +26,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.fineract.commands.domain.CommandWrapper;
 import org.apache.fineract.commands.service.CommandWrapperBuilder;
 import org.apache.fineract.commands.service.PortfolioCommandSourceWritePlatformService;
@@ -97,8 +98,7 @@ public class GuarantorImportHandler implements ImportHandler {
             final String dateFormat) {
         String loanaccountInfo = ImportHandlerUtils.readAsString(GuarantorConstants.LOAN_ACCOUNT_NO_COL, row);
         if (loanaccountInfo != null) {
-            List<String> loanAccountAr = Splitter.on(SEPARATOR).splitToList(loanaccountInfo);
-            String accountNumber = loanAccountAr.get(0);
+            String accountNumber = StringUtils.substringBeforeLast(loanaccountInfo, SEPARATOR);
             loanAccountId = loanReadPlatformService.retrieveLoanIdByAccountNumber(accountNumber);
             if (loanAccountId == null) {
                 throw new LoanNotFoundException(accountNumber);
